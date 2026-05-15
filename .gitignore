@@ -1,0 +1,10 @@
+# secrets — never commit
+.env
+*.env
+
+# macOS
+.DS_Store
+
+# test tmp
+tests/.tmp/
+*.bak-*
