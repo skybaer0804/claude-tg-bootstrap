@@ -9,6 +9,6 @@ backup_once() {
   local f="$1" b
   [ -f "$f" ] || return 0
   b="${f}.bak-${BACKUP_STAMP}"
-  [ -f "$b" ] || cp "$f" "$b"
+  [ -f "$b" ] || cp "$f" "$b" || return 1
   printf '%s\n' "$b"
 }
