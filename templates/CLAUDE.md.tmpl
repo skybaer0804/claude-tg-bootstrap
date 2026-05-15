@@ -1,0 +1,12 @@
+# {{SESSION}} — Auto-started Claude Code (Telegram channel)
+
+This session is auto-started by LaunchAgent `{{LABEL}}` →
+`{{HOME}}/bin/{{SESSION}}.sh` → tmux session `{{SESSION}}` running:
+
+`claude --channels plugin:telegram@claude-plugins-official --dangerously-skip-permissions`
+
+Role: receive Telegram channel messages and act on them with bypass permissions.
+Watchdog: launchd `StartInterval` re-runs the idempotent start script, so a
+dead session self-heals within the interval. Workspace trust is pre-accepted
+in `~/.claude.json`; channel/dangerous-mode prompts are skipped via
+`~/.claude/settings.json`.

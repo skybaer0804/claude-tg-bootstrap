@@ -1,0 +1,9 @@
+#!/bin/zsh
+source ~/.zshrc
+
+if {{TMUX}} has-session -t {{SESSION}} 2>/dev/null; then
+  exit 0
+fi
+
+{{TMUX}} new-session -d -s {{SESSION}} \
+  'cd ~ && source ~/.zshrc && claude --channels plugin:telegram@claude-plugins-official --dangerously-skip-permissions'
