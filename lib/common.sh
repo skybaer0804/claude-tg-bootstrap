@@ -29,6 +29,10 @@ for k in keys[:-1]:
 node[keys[-1]] = json.loads(value)
 tmp = file + ".tmp"
 with open(tmp, "w") as fh: json.dump(data, fh, indent=2, ensure_ascii=False)
+try:
+    os.chmod(tmp, os.stat(file).st_mode & 0o777)
+except FileNotFoundError:
+    pass
 os.replace(tmp, file)
 PY
 }
@@ -49,6 +53,10 @@ for k in keys:
 node.update(obj)
 tmp = file + ".tmp"
 with open(tmp, "w") as fh: json.dump(data, fh, indent=2, ensure_ascii=False)
+try:
+    os.chmod(tmp, os.stat(file).st_mode & 0o777)
+except FileNotFoundError:
+    pass
 os.replace(tmp, file)
 PY
 }
