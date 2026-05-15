@@ -12,3 +12,43 @@ backup_once() {
   [ -f "$b" ] || cp "$f" "$b" || return 1
   printf '%s\n' "$b"
 }
+
+# json_set <file> <keys-json-array> <value-json>
+json_set() {
+  python3 - "$1" "$2" "$3" <<'PY'
+import json, os, sys
+file, keys, value = sys.argv[1], json.loads(sys.argv[2]), sys.argv[3]
+data = {}
+if os.path.exists(file) and os.path.getsize(file) > 0:
+    with open(file) as fh: data = json.load(fh)
+node = data
+for k in keys[:-1]:
+    nxt = node.get(k)
+    if not isinstance(nxt, dict): nxt = {}; node[k] = nxt
+    node = nxt
+node[keys[-1]] = json.loads(value)
+tmp = file + ".tmp"
+with open(tmp, "w") as fh: json.dump(data, fh, indent=2, ensure_ascii=False)
+os.replace(tmp, file)
+PY
+}
+
+# json_merge <file> <keys-json-array> <object-json>  (dict.update at addressed node)
+json_merge() {
+  python3 - "$1" "$2" "$3" <<'PY'
+import json, os, sys
+file, keys, obj = sys.argv[1], json.loads(sys.argv[2]), json.loads(sys.argv[3])
+data = {}
+if os.path.exists(file) and os.path.getsize(file) > 0:
+    with open(file) as fh: data = json.load(fh)
+node = data
+for k in keys:
+    nxt = node.get(k)
+    if not isinstance(nxt, dict): nxt = {}; node[k] = nxt
+    node = nxt
+node.update(obj)
+tmp = file + ".tmp"
+with open(tmp, "w") as fh: json.dump(data, fh, indent=2, ensure_ascii=False)
+os.replace(tmp, file)
+PY
+}
