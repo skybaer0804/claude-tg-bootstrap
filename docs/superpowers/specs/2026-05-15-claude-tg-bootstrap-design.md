@@ -93,7 +93,13 @@ converges to the same state and is a safe no-op when already provisioned.
 
 1. **Autodetect**: `$USER`, `$HOME`; tmux path via `brew --prefix`
    (Apple Silicon `/opt/homebrew` vs Intel `/usr/local`); arch. Load
-   `config.sh` if present, else `config.example.sh` defaults.
+   `config.sh` if present, else `config.example.sh` defaults. Defaults:
+   `SESSION_NAME=claude-tg`, `LABEL=com.<user>.claude-tg`,
+   `WATCHDOG_INTERVAL=60`, and plugin list =
+   `telegram@claude-plugins-official`, `superpowers@claude-plugins-official`,
+   `context7@claude-plugins-official`, `superpowers-chrome@superpowers-marketplace`,
+   `playwright@claude-plugins-official` (telegram is mandatory; the rest are
+   the golden-setup default and overridable in `config.sh`).
 2. **LaunchAgent + start script**: render templates → `~/bin/<start>.sh`
    (idempotent `tmux has-session` guard, `cd ~`) and
    `~/Library/LaunchAgents/<LABEL>.plist` with `RunAtLoad` **and**
