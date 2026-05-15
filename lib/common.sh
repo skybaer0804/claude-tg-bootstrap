@@ -67,6 +67,7 @@ detect_brew_prefix() {
   elif [ -x /usr/local/bin/brew ]; then echo /usr/local
   else die "Homebrew not found (install from https://brew.sh)"; fi
 }
+
 detect_tmux() {
   local p; p="$(detect_brew_prefix)/bin/tmux"
   [ -x "$p" ] || die "tmux not found at $p (run: brew install tmux)"
