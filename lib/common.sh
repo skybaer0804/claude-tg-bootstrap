@@ -73,3 +73,15 @@ detect_tmux() {
   [ -x "$p" ] || die "tmux not found at $p (run: brew install tmux)"
   printf '%s\n' "$p"
 }
+
+# render_template <tmpl> <out>  (uses TPL_TMUX/TPL_HOME/TPL_LABEL/TPL_SESSION/TPL_INTERVAL)
+render_template() {
+  local tmpl="$1" out="$2"
+  sed \
+    -e "s|{{TMUX}}|${TPL_TMUX}|g" \
+    -e "s|{{HOME}}|${TPL_HOME}|g" \
+    -e "s|{{LABEL}}|${TPL_LABEL}|g" \
+    -e "s|{{SESSION}}|${TPL_SESSION}|g" \
+    -e "s|{{INTERVAL}}|${TPL_INTERVAL}|g" \
+    "$tmpl" > "$out"
+}
