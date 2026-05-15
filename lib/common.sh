@@ -60,3 +60,15 @@ except FileNotFoundError:
 os.replace(tmp, file)
 PY
 }
+
+detect_brew_prefix() {
+  if command -v brew >/dev/null 2>&1; then brew --prefix
+  elif [ -x /opt/homebrew/bin/brew ]; then echo /opt/homebrew
+  elif [ -x /usr/local/bin/brew ]; then echo /usr/local
+  else die "Homebrew not found (install from https://brew.sh)"; fi
+}
+detect_tmux() {
+  local p; p="$(detect_brew_prefix)/bin/tmux"
+  [ -x "$p" ] || die "tmux not found at $p (run: brew install tmux)"
+  printf '%s\n' "$p"
+}
