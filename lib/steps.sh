@@ -100,3 +100,29 @@ step_claudemd() {
   render_template "$ROOT/templates/CLAUDE.md.tmpl" "$f"
   log "$f written"
 }
+
+step_token() {
+  local envf="$HOME/.claude/channels/telegram/.env"
+  if [ -f "$envf" ] && grep -q TELEGRAM_BOT_TOKEN "$envf"; then log "telegram token present"; return 0; fi
+  mkdir -p "$(dirname "$envf")"
+  local tok="${TELEGRAM_BOT_TOKEN:-}"
+  if [ -z "$tok" ]; then
+    [ "${NONINTERACTIVE:-0}" = 1 ] && { warn "no TELEGRAM_BOT_TOKEN and --yes given; skipping token (set it later)"; return 0; }
+    [ "${DRY_RUN:-0}" = 1 ] && { log "DRY: would prompt for telegram bot token"; return 0; }
+    read -r -s -p "Telegram bot token (from @BotFather): " tok; echo
+  fi
+  [ -n "$tok" ] || { warn "empty token; skipping"; return 0; }
+  printf 'TELEGRAM_BOT_TOKEN=%s\n' "$tok" > "$envf"; chmod 600 "$envf"
+  log "token written to $envf (chmod 600)"
+}
+
+print_manual_checklist() {
+  cat >&2 <<EOF
+
+  ── Manual steps (security boundary — cannot be automated) ──
+  1. Telegram pairing: send /start to your bot, then in a Claude session run
+       /telegram:access policy allowlist
+  2. Claude login: if not logged in, run \`claude\` once and authenticate.
+  3. Re-run \`./install.sh --check\` after the session is up to confirm PASS.
+EOF
+}
